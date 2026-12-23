@@ -1,0 +1,15 @@
+{
+  "services": {
+    "connect-four": {
+      "build": {
+        "dockerfile": "./Dockerfile",
+        "context": "."
+      },
+      "hostname": "connectfour.chrisvouga.dev",
+      "port": 8080,
+      "env": {
+        "PORT": "8080"
+      }
+    }
+  }
+}
