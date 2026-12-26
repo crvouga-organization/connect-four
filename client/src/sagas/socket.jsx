@@ -27,8 +27,8 @@ function* joinRoomSaga(socket) {
         createActions({
           CANCEL: undefined,
           SUBMIT: (roomId) => roomId,
-        })
-      )
+        }),
+      ),
     );
     yield takeEvery("SUBMIT", function* ({ payload: roomId }) {
       socket.emit("joinRoom", roomId);
@@ -46,8 +46,8 @@ function* startRoomSaga(socket) {
         "startRoom",
         createActions({
           CANCEL: undefined,
-        })
-      )
+        }),
+      ),
     );
     socket.emit("startRoom");
     yield race([
@@ -98,7 +98,7 @@ function* inGameSaga(socket) {
                 yield put(
                   actions.info({
                     message: "Opponent wants a rematch! 🆚",
-                  })
+                  }),
                 );
               }
               break;

@@ -1,11 +1,8 @@
-import React from 'react'
-import { 
-  COLUMN_COUNT, 
-  ROW_COUNT, 
-} from "../constants";
-import Discs from "./Discs"
-import Columns from "./Columns"
-import Consecutives from "./Consecutives"
+import React from "react";
+import { COLUMN_COUNT, ROW_COUNT } from "../constants";
+import Discs from "./Discs";
+import Columns from "./Columns";
+import Consecutives from "./Consecutives";
 
 const Board = () => {
   return (
@@ -16,7 +13,7 @@ const Board = () => {
         <Consecutives />
       </g>
     </svg>
-  )
-}
+  );
+};
 
-export default Board
+export default Board;

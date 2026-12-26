@@ -54,7 +54,7 @@ const randomDigit = () => Math.floor(Math.random() * 10);
 
 const currentRoomIds = (socket) =>
   Object.keys(io.sockets.adapter.sids[socket.id] || {}).filter(
-    (roomId) => roomId !== socket.id
+    (roomId) => roomId !== socket.id,
   );
 
 const startRoomHandler = (socket) => () => {
@@ -79,8 +79,8 @@ const joinRoomHandler = (socket) => (roomId) => {
           socketIds.length === 0
             ? "Couldn't find game"
             : socketIds.length > 1
-            ? "Game is full"
-            : "Unkown reason";
+              ? "Game is full"
+              : "Unkown reason";
 
         socket.emit("JOIN_ROOM_ERROR", {
           error,
@@ -154,7 +154,7 @@ io.on("connection", connectionHandler);
 app.use(
   express.static(CLIENT_BUILD_PATH, {
     maxAge: "30d",
-  })
+  }),
 );
 
 app.get("*", (_req, res) => {

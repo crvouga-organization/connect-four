@@ -102,7 +102,7 @@ const JoinRoomDialog = connectModal({ name: "joinRoom", destroyOnHide: false })(
         </DialogActions>
       </Dialog>
     );
-  }
+  },
 );
 
 const StartRoomDialog = connectModal({
@@ -233,124 +233,124 @@ const SettingsDialog = connectModal({ name: "settings", destroyOnHide: false })(
         </List>
       </Dialog>
     );
-  }
+  },
 );
 
-const MenuDialog = connectModal({ name: "menu", destroyOnHide: false })(
-  (props) => {
-    const { show: isOpen } = props;
-    const isOpponentOnline = useSelector(selectors.isOpponentOnline);
-    const isSocketNotConnected = useSelector(selectors.isSocketNotConnected);
-    const dispatch = useDispatch();
-    const onClose = () => {
-      dispatch(hide("menu"));
-    };
-    const guardedDispatch = (action) => {
-      onClose();
-      if (isOpponentOnline) {
-        dispatch(show("leaveRoom", { interceptedAction: action }));
-      } else {
-        dispatch(action);
-      }
-    };
+const MenuDialog = connectModal({ name: "menu", destroyOnHide: false })((
+  props,
+) => {
+  const { show: isOpen } = props;
+  const isOpponentOnline = useSelector(selectors.isOpponentOnline);
+  const isSocketNotConnected = useSelector(selectors.isSocketNotConnected);
+  const dispatch = useDispatch();
+  const onClose = () => {
+    dispatch(hide("menu"));
+  };
+  const guardedDispatch = (action) => {
+    onClose();
+    if (isOpponentOnline) {
+      dispatch(show("leaveRoom", { interceptedAction: action }));
+    } else {
+      dispatch(action);
+    }
+  };
 
-    const handleChangeOpponent = (playerType) => () => {
-      guardedDispatch(actions.changeOpponent(playerType));
-    };
+  const handleChangeOpponent = (playerType) => () => {
+    guardedDispatch(actions.changeOpponent(playerType));
+  };
 
-    const handleStartRoom = () => {
-      guardedDispatch(actions.startRoom());
-    };
+  const handleStartRoom = () => {
+    guardedDispatch(actions.startRoom());
+  };
 
-    const handelJoinRoom = () => {
-      guardedDispatch(actions.joinRoom());
-    };
+  const handelJoinRoom = () => {
+    guardedDispatch(actions.joinRoom());
+  };
 
-    return (
-      <Dialog
-        open={isOpen}
-        onClose={onClose}
-        direction="right"
-        TransitionComponent={SlideRight}
-      >
-        <List>
-          <ListSubheader>
-            <ListItemText primary="New Game" />
-          </ListSubheader>
+  return (
+    <Dialog
+      open={isOpen}
+      onClose={onClose}
+      direction="right"
+      TransitionComponent={SlideRight}
+    >
+      <List>
+        <ListSubheader>
+          <ListItemText primary="New Game" />
+        </ListSubheader>
 
-          <Divider />
+        <Divider />
 
-          <ListSubheader>
-            <ListItemText primary="Play against a friend" />
-          </ListSubheader>
+        <ListSubheader>
+          <ListItemText primary="Play against a friend" />
+        </ListSubheader>
 
-          <ListItem
-            button
-            disabled={isSocketNotConnected}
-            onClick={handleStartRoom}
-          >
-            <ListItemIcon>
-              <PublicIcon fontSize="large" />
-            </ListItemIcon>
-            <ListItemText primary="Start Game" />
-          </ListItem>
+        <ListItem
+          button
+          disabled={isSocketNotConnected}
+          onClick={handleStartRoom}
+        >
+          <ListItemIcon>
+            <PublicIcon fontSize="large" />
+          </ListItemIcon>
+          <ListItemText primary="Start Game" />
+        </ListItem>
 
-          <ListItem
-            button
-            disabled={isSocketNotConnected}
-            onClick={handelJoinRoom}
-          >
-            <ListItemIcon>
-              <PublicIcon fontSize="large" />
-            </ListItemIcon>
-            <ListItemText primary="Join Game" />
-          </ListItem>
+        <ListItem
+          button
+          disabled={isSocketNotConnected}
+          onClick={handelJoinRoom}
+        >
+          <ListItemIcon>
+            <PublicIcon fontSize="large" />
+          </ListItemIcon>
+          <ListItemText primary="Join Game" />
+        </ListItem>
 
-          <ListItem button onClick={handleChangeOpponent(PlayerType.Offline)}>
-            <ListItemIcon>
-              <PersonIcon fontSize="large" />
-            </ListItemIcon>
-            <ListItemText primary="Offline" />
-          </ListItem>
+        <ListItem button onClick={handleChangeOpponent(PlayerType.Offline)}>
+          <ListItemIcon>
+            <PersonIcon fontSize="large" />
+          </ListItemIcon>
+          <ListItemText primary="Offline" />
+        </ListItem>
 
-          <ListSubheader>
-            <ListItemText primary="Play against a computer" />
-          </ListSubheader>
+        <ListSubheader>
+          <ListItemText primary="Play against a computer" />
+        </ListSubheader>
 
-          <ListItem
-            button
-            onClick={handleChangeOpponent(PlayerType.EasyComputer)}
-          >
-            <ListItemIcon>
-              <ComputerIcon fontSize="large" />
-            </ListItemIcon>
-            <ListItemText primary="Easy" />
-          </ListItem>
+        <ListItem
+          button
+          onClick={handleChangeOpponent(PlayerType.EasyComputer)}
+        >
+          <ListItemIcon>
+            <ComputerIcon fontSize="large" />
+          </ListItemIcon>
+          <ListItemText primary="Easy" />
+        </ListItem>
 
-          <ListItem
-            button
-            onClick={handleChangeOpponent(PlayerType.MediumComputer)}
-          >
-            <ListItemIcon>
-              <ComputerIcon fontSize="large" />
-            </ListItemIcon>
-            <ListItemText primary="Medium" />
-          </ListItem>
+        <ListItem
+          button
+          onClick={handleChangeOpponent(PlayerType.MediumComputer)}
+        >
+          <ListItemIcon>
+            <ComputerIcon fontSize="large" />
+          </ListItemIcon>
+          <ListItemText primary="Medium" />
+        </ListItem>
 
-          <ListItem
-            button
-            onClick={handleChangeOpponent(PlayerType.HardComputer)}
-          >
-            <ListItemIcon>
-              <ComputerIcon fontSize="large" />
-            </ListItemIcon>
-            <ListItemText primary="Hard" />
-          </ListItem>
-        </List>
-      </Dialog>
-    );
-  }
-);
+        <ListItem
+          button
+          onClick={handleChangeOpponent(PlayerType.HardComputer)}
+        >
+          <ListItemIcon>
+            <ComputerIcon fontSize="large" />
+          </ListItemIcon>
+          <ListItemText primary="Hard" />
+        </ListItem>
+      </List>
+    </Dialog>
+  );
+});
 
 const Dialogs = () => (
   <React.Fragment>

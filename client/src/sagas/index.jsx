@@ -23,7 +23,7 @@ export default function* () {
       yield put(
         actions.info({
           message,
-        })
+        }),
       );
     }
   });

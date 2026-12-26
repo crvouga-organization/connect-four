@@ -12,7 +12,7 @@ const discEnter = (columnIndex, rowIndex) => (node) => {
     node,
     0.2 + 0.3 * (1 - rowIndex / ROW_COUNT),
     { attr: { cx: columnIndex, cy: ROW_COUNT } },
-    { attr: { cx: columnIndex, cy: rowIndex }, ease: "bounce.out" }
+    { attr: { cx: columnIndex, cy: rowIndex }, ease: "bounce.out" },
   );
 };
 
@@ -56,7 +56,7 @@ const Discs = () => {
                 fill={`url(#${player})`}
               />
             </Transition>
-          ))
+          )),
         )}
       </TransitionGroup>
     </>
