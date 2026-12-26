@@ -52,8 +52,8 @@ export const reducer = handleActions(
         isTurn(playerType),
         over(
           lensPath(["columns", columnIndex]),
-          o(take(ROW_COUNT), append(currentPlayer(state)))
-        )
+          o(take(ROW_COUNT), append(currentPlayer(state))),
+        ),
       )(state),
 
     [actions.restartGame]: mergeLeft({
@@ -89,7 +89,7 @@ export const reducer = handleActions(
             [equals(loser(state)), always(Player.Two)],
             [T, identity],
           ]),
-        })
+        }),
       )(state),
 
     [actions.socketState]: (state, { payload: opponentState }) =>
@@ -105,7 +105,7 @@ export const reducer = handleActions(
             isOpponentWaitingForRematch: true,
           }),
         },
-        state
+        state,
       )(state, opponentAction),
 
     [combineActions(actions.roomJoined, actions.joinedRoom)]: mergeLeft({
@@ -126,9 +126,9 @@ export const reducer = handleActions(
     [actions.disconnection]: pipe(
       when(
         isOpponentOnline,
-        mergeLeft({ opponentType: PlayerType.Offline, columns: emptyColumns })
+        mergeLeft({ opponentType: PlayerType.Offline, columns: emptyColumns }),
       ),
-      mergeLeft({ isSocketConnected: false })
+      mergeLeft({ isSocketConnected: false }),
     ),
 
     [actions.roomEnded]: mergeLeft({
@@ -138,7 +138,7 @@ export const reducer = handleActions(
 
     [combineActions(actions.startRoom, actions.joinRoom)]: when(
       isOpponentOnline,
-      mergeLeft({ columns: emptyColumns, opponentType: PlayerType.Offline })
+      mergeLeft({ columns: emptyColumns, opponentType: PlayerType.Offline }),
     ),
 
     [actions.connection]: mergeLeft({ isSocketConnected: true }),
@@ -152,12 +152,12 @@ export const reducer = handleActions(
     [combineActions(
       actions.roomEnded,
       actions.endedRoom,
-      actions.disconnection
+      actions.disconnection,
     )]: mergeLeft({
       isWaitingForRematch: false,
       roomId: undefined,
       joinRoomError: undefined,
     }),
   },
-  initialState
+  initialState,
 );

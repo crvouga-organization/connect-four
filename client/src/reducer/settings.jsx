@@ -12,5 +12,5 @@ export const reducer = createReducer(
     [actions.toggleConfetti]: (state) => {
       state.isConfetti = !state.isConfetti;
     },
-  }
+  },
 );

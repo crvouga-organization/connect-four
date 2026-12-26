@@ -15,7 +15,7 @@ const GameButton = () => {
   const isGameStart = useSelector(selectors.isGameStart);
   const isWaitingForRematch = useSelector(selectors.isWaitingForRematch);
   const isOpponentWaitingForRematch = useSelector(
-    selectors.isOpponentWaitingForRematch
+    selectors.isOpponentWaitingForRematch,
   );
   const offlinePlayer = useSelector(selectors.offlinePlayer);
   const dispatch = useDispatch();
@@ -72,8 +72,8 @@ const GameButton = () => {
               {isWaitingForRematch
                 ? "Waiting for opponent..."
                 : isOpponentWaitingForRematch
-                ? "Rematch?"
-                : "Play Again"}
+                  ? "Rematch?"
+                  : "Play Again"}
             </Box>
           </Button>
           {isWaitingForRematch && (

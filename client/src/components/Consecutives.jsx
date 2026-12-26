@@ -23,7 +23,7 @@ const draw = (node) => {
     node,
     0.7,
     { strokeDasharray: length, strokeDashoffset: length },
-    { strokeDashoffset: 0 }
+    { strokeDashoffset: 0 },
   );
 };
 
@@ -68,9 +68,9 @@ const Consecutive = (props) => {
         <rect
           transform={`
             rotate(${angleBetween(westIndex, eastIndex)} ${[
-            (i + 0.5) * n,
-            (j + 0.5) * n,
-          ]})
+              (i + 0.5) * n,
+              (j + 0.5) * n,
+            ]})
           `}
           x={i * n}
           y={j * n}

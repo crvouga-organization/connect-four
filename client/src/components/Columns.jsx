@@ -65,7 +65,7 @@ const Columns = () => {
         (columnIndex) => (
           <Column key={columnIndex} columnIndex={columnIndex} />
         ),
-        COLUMN_COUNT
+        COLUMN_COUNT,
       )}
       <rect
         x={0}

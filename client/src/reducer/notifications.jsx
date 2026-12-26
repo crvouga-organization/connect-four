@@ -8,21 +8,20 @@ export const reducer = handleActions(
       actions.success,
       actions.info,
       actions.error,
-      actions.warning
-    )]: (state, action) =>
-      append(action.payload, state),
+      actions.warning,
+    )]: (state, action) => append(action.payload, state),
 
     [CLOSE_SNACKBAR]: (state, action) =>
       map(
-        notification =>
+        (notification) =>
           action.dismissAll || notification.key === action.key
             ? { ...notification, dismissed: true }
             : { ...notification },
-        state
+        state,
       ),
 
     [REMOVE_SNACKBAR]: (state, action) =>
-      filter(notification => notification.key !== action.key, state)
+      filter((notification) => notification.key !== action.key, state),
   },
-  []
+  [],
 );
