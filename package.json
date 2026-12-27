@@ -1,7 +1,7 @@
 {
   "name": "connect-four",
   "version": "1.0.0",
-  "description": "![icon](client/public/faviconTemplate.svg) # Connect Four An implementation of the game Connect Four. Features include an AI to play against and online multiplayer so you can play with your friends. The game uses React and Redux on the client and Socket.IO on the server. ## Live site: https://vouga-connect-four.herokuapp.com/ ![](preview.gif)",
+  "description": "![icon](client/public/faviconTemplate.svg) # Connect Four An implementation of the game Connect Four. Features include an AI to play against and online multiplayer so you can play with your friends. The game uses React and Redux on the client and Socket.IO on the server. ## Live site: https://connectfour.chrisvouga.dev/ ![](preview.gif)",
   "main": "index.js",
   "scripts": {
     "postinstall": "cd server && yarn && cd ../client && yarn",
